@@ -98,6 +98,9 @@ class MainWindow(QMainWindow):
         self.plot.setXRange(-GRAPH_SECONDS, 0)
         self.plot.setMouseEnabled(False, False)
         self.plot.hideButtons()
+        # Precisa vir ANTES do setLabel: sem isso o pyqtgraph mostra
+        # "EAR (x0.001)" e o eixo vai de 0 a 500 em vez de 0 a 0,5
+        self.plot.getAxis("left").enableAutoSIPrefix(False)
         self.plot.setLabel("left", "EAR")
         self.plot.setLabel("bottom", "segundos")
         self.ear_curve = self.plot.plot(pen=pg.mkPen("#4caf50", width=2))
