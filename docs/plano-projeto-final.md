@@ -4,9 +4,9 @@
 
 Sistema que filma o rosto do motorista pela webcam e emite alerta quando detecta sinais de sonolência: olhos fechados por tempo prolongado, bocejos e queda da cabeça. Roda em desktop (Python + OpenCV + MediaPipe + PySide6).
 
-O repositório hoje tem a **Etapa 1 pronta** (10 commits, todos do Murilo): captura de vídeo, pré-processamento para cena escura, 478 landmarks faciais, cálculo de EAR/MAR com suavização e uma demo no terminal com gráfico ao vivo. Tudo abaixo parte desse ponto.
+**Situação em 28/11:** app completo, testado e com vídeo demonstrativo. Falta só o ensaio da apresentação (roteiro em [roteiro-apresentacao.md](roteiro-apresentacao.md)).
 
-**Decisão de escopo:** o componente de Deep Learning é o MediaPipe Face Landmarker (rede neural pronta). O enunciado pede "Deep Learning **e/ou** CUDA", então atende. A CNN própria de olhos (ONNX + `cv2.dnn`) fica como **extra**, só se sobrar tempo após a sprint de 23/11.
+**Decisão de escopo:** o componente de Deep Learning é o MediaPipe Face Landmarker (rede neural pronta). O enunciado pede "Deep Learning **e/ou** CUDA", então atende. A CNN própria de olhos com CUDA foi **descartada** e não será implementada.
 
 **O que é nosso (e deve ser destacado na apresentação):**
 
@@ -16,7 +16,7 @@ O repositório hoje tem a **Etapa 1 pronta** (10 commits, todos do Murilo): capt
 - Lógica de decisão com janelas de tempo
 - GUI com vídeo, gráfico e alertas
 
-**Fora do escopo:** múltiplos rostos, detecção de celular/distração, versão mobile, gravação de histórico em banco.
+**Fora do escopo:** CNN própria de olhos e CUDA, múltiplos rostos, detecção de celular/distração, versão mobile, gravação de histórico em banco.
 
 ## Requisitos do enunciado
 
@@ -117,7 +117,6 @@ Faixa vermelha piscando e som quando o estado vira `ALERTA`.
 | 11 | Ajuste de limiares com dados reais | Os três | 10 | Cada um grava 1 min de teste e os limiares são ajustados | ✅ Concluída |
 | 12 | Vídeo demonstrativo | Os três | 11 | Vídeo de 30 a 60 s, link no README | ✅ Concluída |
 | 13 | README final e ensaio | Os três | 12 | README completo, apresentação de 10 min ensaiada | ⬜ |
-| 14 | Extra: CNN de olhos + CUDA | Murilo | 11 | Só se sobrar tempo: notebook em `training/`, `.onnx` em `models/`, `eye_classifier.py` via `cv2.dnn` | ⬜ Opcional |
 
 As tarefas 3, 4, 5 e 7 andam em paralelo depois da 2. A 2 deve sair no primeiro dia.
 
@@ -143,7 +142,7 @@ A apresentação é 30/11. O app precisa estar completo em 23/11.
 
 1. **Sprint 16/11 a 22/11 (núcleo):** tarefas 2, 3, 4, 5, 6, 7. Ao fim: métricas completas, regras testadas, janela abre e mostra vídeo com indicadores. Merge `develop` → `main`.
 2. **Sprint 23/11 (integração):** tarefas 8, 9, 10. Ao fim: app completo, alerta funcionando, arquivos abrindo. Merge na `main`. **Congelar funcionalidades.**
-3. **24/11 a 29/11 (entrega):** tarefas 11, 12, 13 (e 14 se der). O foco é só correção e polimento.
+3. **24/11 a 29/11 (entrega):** tarefas 11, 12 e 13. O foco é só correção e polimento.
 4. **30/11:** apresentação.
 
 ### Checklist
@@ -159,4 +158,4 @@ A apresentação é 30/11. O app precisa estar completo em 23/11.
 - [x] Testes passando (`pytest`)
 - [x] Vídeo de 30 a 60 s gravado e linkado no README
 - [x] README com integrantes, descrição, instruções e link do vídeo
-- [ ] Roteiro da apresentação (10 min): problema → pipeline → filtros → métricas → demo ao vivo → arquivo do professor → o que é nosso vs. modelo pronto
+- [x] Roteiro da apresentação (10 min): problema → pipeline → filtros → métricas → demo ao vivo → arquivo do professor → o que é nosso vs. modelo pronto ([roteiro-apresentacao.md](roteiro-apresentacao.md))
