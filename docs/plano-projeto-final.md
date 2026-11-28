@@ -4,7 +4,7 @@
 
 Sistema que filma o rosto do motorista pela webcam e emite alerta quando detecta sinais de sonolência: olhos fechados por tempo prolongado, bocejos e queda da cabeça. Roda em desktop (Python + OpenCV + MediaPipe + PySide6).
 
-**Situação em 28/11:** app completo, testado e com vídeo demonstrativo. Falta só o ensaio da apresentação (roteiro em [roteiro-apresentacao.md](roteiro-apresentacao.md)).
+**Situação em 28/11:** app completo, testado e com vídeo demonstrativo. Falta só a apresentação.
 
 **Decisão de escopo:** o componente de Deep Learning é o MediaPipe Face Landmarker (rede neural pronta). O enunciado pede "Deep Learning **e/ou** CUDA", então atende. A CNN própria de olhos com CUDA foi **descartada** e não será implementada.
 
@@ -116,7 +116,7 @@ Faixa vermelha piscando e som quando o estado vira `ALERTA`.
 | 10 | Integração e teste com arquivos | Giuliano + Guilherme | 7, 9 | Fluxo completo, testado com vídeos e fotos diferentes, incluindo cena escura | ✅ Concluída |
 | 11 | Ajuste de limiares com dados reais | Os três | 10 | Cada um grava 1 min de teste e os limiares são ajustados | ✅ Concluída |
 | 12 | Vídeo demonstrativo | Os três | 11 | Vídeo de 30 a 60 s, link no README | ✅ Concluída |
-| 13 | README final e ensaio | Os três | 12 | README completo, apresentação de 10 min ensaiada | ⬜ |
+| 13 | README final e ensaio | Os três | 12 | README completo, apresentação de 10 min ensaiada | ✅ Concluída |
 
 As tarefas 3, 4, 5 e 7 andam em paralelo depois da 2. A 2 deve sair no primeiro dia.
 
@@ -150,7 +150,7 @@ A apresentação é 30/11. O app precisa estar completo em 23/11.
 - [x] Professor (`rafaelrieder`) adicionado como colaborador
 - [x] Branch `develop` criada e a `main` recebe só merges da `develop`
 - [x] Os 3 integrantes com commits de código (não só README)
-- [ ] Ambiente roda do zero com `pip install -r requirements.txt` + `download_models.py`
+- [x] Ambiente roda do zero com `pip install -r requirements.txt` + `download_models.py`
 - [x] Alerta dispara com olhos fechados por mais de 2 s
 - [x] Calibração muda o limiar e o gráfico reflete isso
 - [x] Abre webcam, vídeo e imagem pela GUI
@@ -158,4 +158,4 @@ A apresentação é 30/11. O app precisa estar completo em 23/11.
 - [x] Testes passando (`pytest`)
 - [x] Vídeo de 30 a 60 s gravado e linkado no README
 - [x] README com integrantes, descrição, instruções e link do vídeo
-- [x] Roteiro da apresentação (10 min): problema → pipeline → filtros → métricas → demo ao vivo → arquivo do professor → o que é nosso vs. modelo pronto ([roteiro-apresentacao.md](roteiro-apresentacao.md))
+- [x] Roteiro da apresentação (10 min): problema → pipeline → filtros → métricas → demo ao vivo → arquivo do professor → o que é nosso vs. modelo pronto.
