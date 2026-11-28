@@ -90,7 +90,7 @@ python -m src.demo_etapa1 video.mp4    # arquivo de vídeo
 python -m src.demo_etapa1 foto.jpg     # imagem
 ```
 
-Teclas na demo: `q` sai, `p` liga ou desliga o pré-processamento, `m` mostra os 478 pontos e `e` liga ou desliga a suavização.
+Teclas na demo: `q` sai, `c` calibra (olhe para a câmera por 3 s), `p` liga ou desliga o pré-processamento, `m` mostra os 478 pontos e `e` liga ou desliga a suavização.
 
 Se a webcam não abrir, teste outro índice na demo (`python -m src.demo_etapa1 1`) e confira em Configurações, Privacidade e segurança, Câmera se os aplicativos de desktop têm acesso.
 
